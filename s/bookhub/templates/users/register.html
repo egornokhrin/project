@@ -1,0 +1,26 @@
+{% extends 'books/base.html' %}
+{% block title %}Регистрация - BookHub{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2>Регистрация</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% for error in field.errors %}
+                    <div class="alert alert-error">{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+        <a href="{% url 'login' %}" class="btn btn-secondary">Уже есть аккаунт?</a>
+    </form>
+</div>
+{% endblock %}

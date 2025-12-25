@@ -1,0 +1,53 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Добро пожаловать в BookHub!</h1>
+    <p>Открывайте новые книги, делитесь отзывами и находите следующую книгу для чтения.</p>
+</div>
+
+<div class="sections">
+    <section class="latest-books">
+        <h2><i class="fas fa-clock"></i> Новые поступления</h2>
+        <div class="books-grid">
+            {% for book in latest_books %}
+                <div class="book-card">
+                    <h3>{{ book.title }}</h3>
+                    <p class="author">{{ book.author }}</p>
+                    <p class="date">{{ book.published_date|date:"Y" }}</p>
+                    <a href="{% url 'book_detail' book.id %}" class="btn btn-secondary">Подробнее</a>
+                </div>
+            {% empty %}
+                <p>Книг пока нет. Администратор скоро добавит!</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="top-books">
+        <h2><i class="fas fa-star"></i> Лучшие книги</h2>
+        <div class="books-grid">
+            {% for book in top_books %}
+                <div class="book-card">
+                    <h3>{{ book.title }}</h3>
+                    <p class="author">{{ book.author }}</p>
+                    <div class="rating-small">
+                        {% with avg=book.average_rating %}
+                            {% for i in "12345"|make_list %}
+                                {% if forloop.counter <= avg %}
+                                    <i class="fas fa-star"></i>
+                                {% else %}
+                                    <i class="far fa-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span>{{ avg|floatformat:1 }}</span>
+                        {% endwith %}
+                    </div>
+                    <a href="{% url 'book_detail' book.id %}" class="btn btn-secondary">Подробнее</a>
+                </div>
+            {% empty %}
+                <p>Пока нет оценок.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+

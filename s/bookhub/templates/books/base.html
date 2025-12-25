@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BookHub - Библиотека книг{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="{% url 'home' %}" class="logo">
+                    <i class="fas fa-book"></i> BookHub
+                </a>
+                <div class="nav-links">
+                    <a href="{% url 'home' %}"><i class="fas fa-home"></i> Главная</a>
+                    <a href="{% url 'book_list' %}" class="btn btn-primary"><i class="fas fa-th-list"></i> Каталог книг</a>
+                    {% if user.is_authenticated %}
+                        <span>Привет, {{ user.username }}!</span>
+                        <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;display:inline;margin:0;padding:0;">
+        <i class="fas fa-sign-out-alt"></i> Выйти
+    </button>
+</form>
+                    {% else %}
+                        <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Войти</a>
+                        <a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 BookHub. Учебный проект для практики.</p>
+            <p>Сделано с <i class="fas fa-heart"></i> на Django</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'books/base.html' %}
+{% block title %}Оставить отзыв - BookHub{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2>Оставить отзыв для "{{ book.title }}"</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.rating.label_tag }}
+            <div class="radio-group">
+                {{ form.rating }}
+            </div>
+        </div>
+        <div class="form-group">
+            {{ form.text.label_tag }}
+            {{ form.text }}
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Сохранить отзыв</button>
+            <a href="{% url 'book_detail' book.id %}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
